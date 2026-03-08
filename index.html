@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Приглашение на 8 марта</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+background:linear-gradient(135deg,#ff9ac6,#ffe3f0);
+overflow:hidden;
+text-align:center;
+}
+
+.container{
+background:white;
+padding:30px;
+border-radius:20px;
+width:90%;
+max-width:500px;
+margin:80px auto;
+box-shadow:0 10px 30px rgba(0,0,0,0.2);
+}
+
+h1{
+color:#d63384;
+}
+
+.edit{
+display:none;
+margin-top:10px;
+}
+
+input,textarea{
+width:100%;
+padding:8px;
+margin-top:5px;
+}
+
+button{
+margin-top:10px;
+padding:10px 15px;
+border:none;
+border-radius:10px;
+background:#ff4d6d;
+color:white;
+cursor:pointer;
+}
+
+.flower{
+position:absolute;
+top:-50px;
+font-size:24px;
+animation:fall linear infinite;
+}
+
+@keyframes fall{
+0%{transform:translateY(-10vh)}
+100%{transform:translateY(110vh)}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1 contenteditable="false" id="title">
+🌸 Приглашение на 8 марта 🌸
+</h1>
+
+<p id="text">
+Дорогие наши одноклассницы!
+Поздравляем вас с праздником и приглашаем на ифтар и посиделку ❤️
+</p>
+
+<p><b>Дата:</b> <span id="date">08.03.26</span></p>
+<p><b>Время:</b> <span id="time">18:00</span></p>
+<p><b>Место:</b> <span id="place">Караоке</span></p>
+
+<button onclick="share()">📩 Поделиться</button>
+
+<div class="edit" id="editor">
+
+<h3>Редактирование</h3>
+
+<input id="titleInput" placeholder="Заголовок">
+<textarea id="textInput" placeholder="Текст"></textarea>
+<input id="dateInput" placeholder="Дата">
+<input id="timeInput" placeholder="Время">
+<input id="placeInput" placeholder="Место">
+
+<button onclick="save()">Сохранить</button>
+
+</div>
+
+</div>
+
+<script>
+
+/* Проверка режима редактирования */
+
+const params=new URLSearchParams(location.search)
+
+if(params.get("edit")==="1"){
+document.getElementById("editor").style.display="block"
+}
+
+/* Сохранение */
+
+function save(){
+
+localStorage.setItem("title",titleInput.value)
+localStorage.setItem("text",textInput.value)
+localStorage.setItem("date",dateInput.value)
+localStorage.setItem("time",timeInput.value)
+localStorage.setItem("place",placeInput.value)
+
+load()
+
+}
+
+/* Загрузка */
+
+function load(){
+
+if(localStorage.title) title.innerText=localStorage.title
+if(localStorage.text) text.innerText=localStorage.text
+if(localStorage.date) date.innerText=localStorage.date
+if(localStorage.time) time.innerText=time.innerText=localStorage.time
+if(localStorage.place) place.innerText=localStorage.place
+
+}
+
+load()
+
+/* Кнопка поделиться */
+
+function share(){
+
+navigator.clipboard.writeText(location.origin+location.pathname)
+
+alert("Ссылка скопирована!")
+
+}
+
+/* Падающие цветы */
+
+function flower(){
+
+let f=document.createElement("div")
+
+f.className="flower"
+
+f.innerHTML="🌸"
+
+f.style.left=Math.random()*100+"vw"
+
+f.style.animationDuration=(3+Math.random()*5)+"s"
+
+document.body.appendChild(f)
+
+setTimeout(()=>f.remove(),8000)
+
+}
+
+setInterval(flower,300)
+
+</script>
+
+</body>
+</html>
